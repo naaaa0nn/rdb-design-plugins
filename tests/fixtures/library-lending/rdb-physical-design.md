@@ -1,6 +1,6 @@
 # RDB物理設計 — 図書館の貸出（物理制約の抜粋）
 
-物理設計の検査の正例として、write-doc の rdb-physical-design 型の見本から、物理制約の節だけを抜き出したもの。
+物理設計の検査の正例として、design-rdb-physical の見本（`assets/examples/rdb-physical-design.example.md`）と同じ題材で、物理制約の節だけを全制約について書いたもの。見本が載せる制約の行は、ここの行と同じである。
 
 ## 業務制約は一意制約、条件付きの更新、SERIALIZABLE で守る
 

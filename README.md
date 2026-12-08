@@ -10,6 +10,8 @@
 
 物理都合の技術列、派生表、冗長化、materialized view、partitionは、業務意味と不変条件を保ち、一次データ・同期・再構築・撤去方法を説明できる場合に物理設計へ置ける。データモデル上の意味を変える必要がある場合は、コマンドデータモデルをこのpluginで変更せず差し戻す。
 
+資料の節の案と、検査が読む目印は、`design-rdb-physical` の `assets/templates/rdb-physical-design.md` が持つ。判断が分かれる箇所の見本は、同じ入口の `assets/examples/rdb-physical-design.example.md` にある。文章と図は、`write-doc` の書くときの規範と図解ガイドに従って `write-doc` が書く。
+
 ## 検証
 
 ```bash
