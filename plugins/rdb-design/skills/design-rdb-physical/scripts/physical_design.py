@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """RDB物理設計の物理制約が、コマンドデータモデルの業務制約と名前で一対一に対応するかを検査する。
 
-目印: write-doc の command-data-model 型の `#### 業務制約: <名前>` の行と、rdb-physical-design 型の
-  見出し行が `| 制約名 | 対象 | 実現方法 | 適用時点 | 違反時の扱い |` の表。見出しの文言は読まない。
+基準資料: この入口の assets/templates/rdb-physical-design.md の「検査が読む目印」。
+目印: コマンドデータモデル資料の `#### 業務制約: <名前>` の行（bdd-discovery-and-formulation の model-command-data の
+  テンプレートが決める）と、物理設計資料の見出し行が `| 制約名 | 対象 | 実現方法 | 適用時点 | 違反時の扱い |` の表。
+  見出しの文言は読まない。
 入力: --command-model-file にコマンドデータモデル資料、--design-file に物理設計資料の絶対パス。
 合格述語: 物理制約の表がちょうど一つあり、その制約名の集合が業務制約の名前の集合と一致する。名前は前後の空白と backtick を除いて比べる。
 失敗時の診断: {"problem"} の JSON を1行ずつ標準出力へ出し、終了コード 1。入力を読めなければ {"error"} と終了コード 2。
-正例: self-test の sample と、repository の tests/fixtures/library-lending（write-doc の見本の抜粋）。
+正例: self-test の sample と、repository の tests/fixtures/library-lending（見本と同じ題材の抜粋）。
+  self-test は、テンプレートが物理制約の表をちょうど一つ持つことも確かめる。
 反例: self-test の、物理制約の表に無い業務制約、業務制約に無い物理制約、物理制約の表が無い資料。
 境界例: 見出しに結論を入れた資料は通る。
 意味評価として残す範囲: 物理制約が業務制約を本当に守るか、物理写像、index と Read、分離レベルと繰り返しの回数、検証状態の妥当性。
@@ -87,7 +90,12 @@ def self_test():
     assert check(model + "#### 業務制約: 取消は開始前まで\n", design)
     assert check(model, design.replace("| 同じ利用枠に有効な予約は一つ |", "| 予約は重ならない |"))
     assert check(model, "# 物理\n")
-    emit({"self_test": "passed", "cases": 4})
+    template = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "templates", "rdb-physical-design.md")
+    problems = []
+    with open(template, encoding="utf-8") as stream:
+        physical_constraints(stream.read(), problems)
+    assert problems == [], problems
+    emit({"self_test": "passed", "cases": 5})
 
 
 def main():

@@ -15,7 +15,7 @@ python3 "$TOOLS/validate-plugin-repository.py" --self-test || status=1
 
 python3 "$PACKAGE/skills/design-rdb-physical/scripts/physical_design.py" --self-test >/dev/null || status=1
 
-# 正例は、この repository の fixture（write-doc の見本の抜粋）で持ち、兄弟の write-doc の見本を読まない
+# 正例は、この repository の fixture（design-rdb-physical の見本と同じ題材の抜粋）で持つ
 fixtures="$ROOT/tests/fixtures/library-lending"
 python3 "$PACKAGE/skills/design-rdb-physical/scripts/physical_design.py" \
   --command-model-file "$fixtures/command-data-model.md" --design-file "$fixtures/rdb-physical-design.md" >/dev/null || status=1
